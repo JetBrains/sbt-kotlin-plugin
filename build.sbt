@@ -3,7 +3,7 @@
 addSbtPlugin("com.github.sbt" % "sbt2-compat" % "0.1.0")
 
 // Updated automatically by .github/workflows/update-scripted-sbt.yml, which relies on these names
-val ScriptedSbt1Version = "1.13.1"
+val ScriptedSbt1Version = "1.13.2"
 val ScriptedSbt2Version = "2.1.2"
 
 ThisBuild / organization := "org.jetbrains.scala"
