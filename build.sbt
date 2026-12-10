@@ -12,6 +12,7 @@ lazy val sbtKotlinPlugin = project.in(file("."))
   .enablePlugins(SbtPlugin)
   .settings(Scripted.settings)
   .settings(Publishing.settings)
+  .settings(Verification.settings)
   .settings(
     name := "sbt-kotlin-plugin",
     crossScalaVersions := Seq("2.12.21", "3.8.4"),
@@ -22,22 +23,16 @@ lazy val sbtKotlinPlugin = project.in(file("."))
       }
     },
     scalacOptions ++= {
-      val common = Seq("-deprecation", "-feature", "-Werror")
+      val common = Seq("-deprecation", "-feature", "-Werror", "-release", "17")
       val versionSpecific = scalaBinaryVersion.value match {
-        case "2.12" => Seq("-Xlint", "-release", "8")
+        case "2.12" => Seq("-Xlint")
         case "3" => Seq(
-          "-release", "17",
           "-Wconf:msg=method reflectiveSelectableFromLangReflectiveCalls in object Selectable is deprecated:s"
         )
       }
       common ++ versionSpecific
     },
-    javacOptions ++= {
-      scalaBinaryVersion.value match {
-        case "2.12" => Seq("-release", "8")
-        case "3" => Seq("-release", "17")
-      }
-    },
+    javacOptions ++= Seq("-release", "17"),
     libraryDependencies += "org.scalameta" %% "munit" % "1.3.6" % Test,
     scriptedSbt := {
       scalaBinaryVersion.value match {

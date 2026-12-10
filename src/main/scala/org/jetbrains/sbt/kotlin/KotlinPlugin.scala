@@ -8,6 +8,8 @@ import sbtcompat.PluginCompat.*
 import xsbti.FileConverter
 
 object KotlinPlugin extends AutoPlugin {
+  JdkRequirements.requireRuntimeJdk17()
+
   override def trigger = noTrigger
 
   override def requires: Plugins = JvmPlugin

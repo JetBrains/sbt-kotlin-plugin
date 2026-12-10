@@ -19,6 +19,6 @@ jobs:
           cache: sbt
       - uses: sbt/setup-sbt@v1
       - name: Compile & Test (sbt 1.x)
-        run: sbt '++2.12.x; test; scripted; verifyLicenseArtifacts'
+        run: sbt '++2.12.x; test; scripted; verifyPostAssembly'
       - name: Compile & Test (sbt 2)
-        run: sbt '++3.x; test; scripted; verifyLicenseArtifacts'
+        run: sbt '++3.x; test; scripted; verifyPostAssembly'

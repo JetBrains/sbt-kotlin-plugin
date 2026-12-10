@@ -2,7 +2,7 @@ import java.nio.file.Files
 
 import sbt.Keys.*
 import sbt.{Compile, Def, File, Logger, taskKey, url}
-import sbt.io.Using
+import sbt.io.{IO, Using}
 import sbt.io.syntax.fileToRichFile
 
 import scala.jdk.CollectionConverters.*
@@ -37,7 +37,7 @@ object LicenseArtifacts {
       val licenseEntries = jar.entries.asScala.filter(_.getName == entryName).toSeq
       require(licenseEntries.size == 1, s"Expected exactly one $entryName entry in $artifact, found ${licenseEntries.size}")
       val entryStream = jar.getInputStream(licenseEntries.head)
-      try entryStream.readAllBytes()
+      try IO.readBytes(entryStream)
       finally entryStream.close()
     }
 
