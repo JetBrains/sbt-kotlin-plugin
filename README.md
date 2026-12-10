@@ -17,10 +17,14 @@ The plugin is cross-published to:
 completely revamped with time and now shares almost no code with the original repository. We thank the original
 authors and maintainers for their work.
 
-## Requirement
+## Requirements
 `sbt-kotlin-plugin` requires sbt 1.6 or later. Earlier sbt versions are not supported and will
 result in exceptions being thrown at runtime. This is because the plugin depends on specific
 functionality first shipped with sbt 1.6.
+
+The plugin runs inside the sbt process and requires JDK 17 or later. This applies both to
+building this repository and to builds that use the plugin. It does not constrain the JVM target
+of projects compiled through the plugin; configure `kotlincJvmTarget` for that target.
 
 ## Usage
 

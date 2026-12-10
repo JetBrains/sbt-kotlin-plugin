@@ -1,6 +1,14 @@
 package org.jetbrains.sbt.kotlin
 
 final class KotlinVersionTest extends munit.FunSuite {
+  test("JDK requirement") {
+    assertEquals(JdkRequirements.runtimeFeatureVersion("1.8"), 8)
+    assertEquals(JdkRequirements.runtimeFeatureVersion("17"), 17)
+    assertEquals(JdkRequirements.runtimeFeatureVersion("21-ea"), 21)
+    intercept[IllegalArgumentException](JdkRequirements.requireRuntimeJdk(8))
+    JdkRequirements.requireRuntimeJdk(17)
+  }
+
   test("version parsing") {
     intercept[IllegalArgumentException](KotlinVersion("2"))
     intercept[IllegalArgumentException](KotlinVersion("1.8"))
