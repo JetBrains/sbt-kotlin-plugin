@@ -70,3 +70,8 @@ lazy val myProject = project.in(file(".")).enablePlugins(KotlinPlugin)
 ### Examples
 
 * See the [test cases](src/sbt-test/kotlin) for this plugin
+
+## Development
+
+Run `verifyPostAssembly` for each sbt target to check the runtime JDK requirement
+and the MIT licence in the binary and source JARs.
